@@ -151,3 +151,22 @@ app.include_router(copilot_router)
 
 from backend.app.security import protect
 app.middleware("http")(protect)
+
+
+# Production frontend
+from fastapi.staticfiles import StaticFiles
+
+frontend_dir = (
+    Path(__file__).resolve().parents[2]
+    / "frontend" / "dist"
+)
+
+if frontend_dir.is_dir():
+    app.mount(
+        "/",
+        StaticFiles(
+            directory=str(frontend_dir),
+            html=True
+        ),
+        name="frontend"
+    )
