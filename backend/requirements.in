@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+pydantic
+python-dotenv
+google-adk==2.3.0
+boto3
+networkx
+pytest
+httpx

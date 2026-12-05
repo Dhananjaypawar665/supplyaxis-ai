@@ -1,0 +1,42 @@
+[
+  {
+    "shipment_id": "SHP-001",
+    "origin": "Nashik",
+    "destination": "Pune",
+    "cargo": "Electronics",
+    "weight_kg": 450,
+    "status": "In Transit",
+    "deadline_hours": 6,
+    "delay_hours": 2
+  },
+  {
+    "shipment_id": "SHP-002",
+    "origin": "Mumbai",
+    "destination": "Surat",
+    "cargo": "Textiles",
+    "weight_kg": 800,
+    "status": "Pending",
+    "deadline_hours": 12,
+    "delay_hours": 0
+  },
+  {
+    "shipment_id": "SHP-003",
+    "origin": "Pune",
+    "destination": "Mumbai",
+    "cargo": "Automobile Parts",
+    "weight_kg": 1200,
+    "status": "In Transit",
+    "deadline_hours": 4,
+    "delay_hours": 1
+  },
+  {
+    "shipment_id": "SHP-004",
+    "origin": "Nashik",
+    "destination": "Mumbai",
+    "cargo": "Consumer Goods",
+    "weight_kg": 600,
+    "status": "Delivered",
+    "deadline_hours": 8,
+    "delay_hours": 0
+  }
+]
