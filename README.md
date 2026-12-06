@@ -29,6 +29,37 @@ certificate remaining valid.
 
 ---
 
+
+## Project Screenshots
+
+### Production Logistics Dashboard
+
+Cloud-hosted logistics command center with shipment
+management, operational metrics and DynamoDB integration.
+
+![Production Dashboard](docs/screenshots/01-production-dashboard.png)
+
+### AI Copilot and Route Intelligence
+
+Live multi-agent execution, shipment analysis,
+route optimization and delivery risk assessment.
+
+![AI Copilot](docs/screenshots/02-ai-copilot-route-analysis.png)
+
+### Automated Jenkins CI/CD
+
+Successful pipeline automatically triggered by an SCM change.
+
+![Jenkins Pipeline](docs/screenshots/03-automated-jenkins-pipeline.png)
+
+### AWS DynamoDB Integration
+
+Persistent shipment records stored in the AWS cloud.
+
+![DynamoDB](docs/screenshots/04-dynamodb-records.png)
+
+---
+
 ## Problem Statement
 
 Logistics teams need a centralized system to manage shipments,
