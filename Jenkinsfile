@@ -165,6 +165,7 @@ docker run -d \
     -p 127.0.0.1:8000:8000 \
     -e APP_ENV=production \
     -e STORAGE_BACKEND=dynamodb \
+    -e SUPPLYAXIS_PUBLIC_DEMO=true \
     -e GOOGLE_GENAI_USE_VERTEXAI=FALSE \
     -e GOOGLE_API_KEY \
     -e SUPPLYAXIS_OPERATOR_USER \
@@ -211,9 +212,23 @@ token = base64.b64encode(
     f"{user}:{password}".encode()
 ).decode()
 
-# Unauthenticated requests must be rejected.
+# Public portfolio pages must work without credentials.
+for path in ["/", "/api/dashboard", "/api/shipments", "/api/plans"]:
+    with urllib.request.urlopen(base + path, timeout=30) as response:
+        assert response.status == 200
+        print("PASS: Public access", path)
+
+# Unauthenticated write requests must be rejected.
 try:
-    urllib.request.urlopen(base + "/api/shipments", timeout=10)
+    urllib.request.urlopen(
+        urllib.request.Request(
+            base + "/api/shipments",
+            data=b"{}",
+            headers={"Content-Type": "application/json"},
+            method="POST"
+        ),
+        timeout=10
+    )
 except urllib.error.HTTPError as error:
     assert error.code == 401
     print("PASS: Authentication enforcement")

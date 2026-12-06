@@ -8,7 +8,7 @@ from collections import deque
 from urllib.parse import urlsplit
 
 from fastapi import Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, RedirectResponse
 
 _chat_requests = deque()
 
@@ -34,12 +34,39 @@ async def protect(request: Request, call_next):
         return await call_next(request)
     if request.url.path == "/api/health" and request.method == "GET":
         return await call_next(request)
+    public_demo = os.getenv("SUPPLYAXIS_PUBLIC_DEMO", "false").lower() == "true"
+    path = request.url.path
+
+    public_paths = {
+        "/",
+        "/favicon.ico",
+        "/api/cities",
+        "/api/dashboard",
+        "/api/shipments",
+        "/api/plans",
+    }
+
+    if public_demo and request.method in ("GET", "HEAD"):
+        if path in public_paths or path.startswith(
+            ("/assets/", "/api/shipments/", "/api/routes/")
+        ):
+            response = await call_next(request)
+            response.headers["Cache-Control"] = "no-store"
+            return response
+
     username = os.getenv("SUPPLYAXIS_OPERATOR_USER", "reviewer")
     password = os.getenv("SUPPLYAXIS_OPERATOR_PASSWORD", "")
     if len(password) < 16 or not username or ":" in username:
         return deny(503, "Operator access is not configured.")
     if not authorized(request, username, password):
         return deny(401, "Operator login required.", {"WWW-Authenticate": 'Basic realm="SupplyAxis AI", charset="UTF-8"'})
+    if path == "/operator" and request.method == "GET":
+        return RedirectResponse(
+            "/",
+            status_code=303,
+            headers={"Cache-Control": "no-store"}
+        )
+
     if request.method not in ("GET", "HEAD", "OPTIONS"):
         origin = request.headers.get("origin")
         if request.headers.get("sec-fetch-site") == "cross-site" or (origin and (urlsplit(origin).scheme != "https" or urlsplit(origin).netloc.lower() != request.headers.get("host", "").lower())):
